@@ -12,13 +12,13 @@ A content-based movie recommendation web app built with **Python**, **scikit-lea
 ## 📸 Screenshots
 
 ### Home Screen
-
+![Home screen with settings sidebar and selected movie](home.png)
 
 ### Selected Movie Details
-![Details of the selected movie with recommendations below](screenshots/selected-movie.png)
+![Details of the selected movie with recommendations below](selected-movie.png)
 
 ### Recommendations
-![Recommended movies with posters, match percentage, rating and year](screenshots/recommendations.png)
+![Recommended movies with posters, match percentage, rating and year](recommendations.png)
 
 ---
 
@@ -57,10 +57,9 @@ Recommender-System/
     ├── Apps.py
     ├── requirements.txt
     ├── Movie_Recommender_System_Project___Content_Based_Recommender_System_with_Deployment.ipynb
-    ├── screenshots/
-    │   ├── home.png
-    │   ├── selected-movie.png
-    │   └── recommendations.png
+    ├── home.png
+    ├── selected-movie.png
+    ├── recommendations.png
     └── README.md
 ```
 
