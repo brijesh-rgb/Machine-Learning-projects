@@ -61,10 +61,6 @@ Recommender-System/
 
 ---
 
-## 🔐 Environment & Secrets
-Never commit API keys to GitHub. On Streamlit Community Cloud, store your key under **App Settings → Secrets**:
-```toml
-TMDB_API_KEY = "your_tmdb_v3_api_key_here"
 ```
 
 ---
