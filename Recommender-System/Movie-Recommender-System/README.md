@@ -2,28 +2,50 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://brijesh-movie-recommender.streamlit.app/)
 
-A content-based movie recommendation web app built with **Python**, **scikit-learn**, and **Streamlit**. Pick any movie from the TMDB 5000 dataset to discover similar films based on plot overview, genres, keywords, cast, and director — complete with live posters, ratings, release years, and plot summaries.
+A content-based movie recommendation web app built with **Python**, **scikit-learn**, and **Streamlit**. Pick any movie from the TMDB 5000 dataset to discover similar films based on plot overview, genres, keywords, cast, and director, complete with posters, ratings, release years, and plot summaries.
 
 ## 🚀 Live Demo
 **[https://brijesh-movie-recommender.streamlit.app/](https://brijesh-movie-recommender.streamlit.app/)**
 
 ---
 
+## 📸 Screenshots
+
+### Home Screen
+
+
+### Selected Movie Details
+![Details of the selected movie with recommendations below](screenshots/selected-movie.png)
+
+### Recommendations
+![Recommended movies with posters, match percentage, rating and year](screenshots/recommendations.png)
+
+---
+
 ## ✨ Features
-- **Instant Recommendations:** Search across **4,800 unique movies** and adjust between **3 and 10** similar films.
-- **Self-Contained Pipeline:** Automatically downloads the TMDB 5000 dataset (via `kagglehub` with a public GitHub raw CSV fallback) and runs preprocessing on first launch — no large `.pkl` files required in GitHub.
-- **Fixed NLP Preprocessing:** Combines overview, genres, keywords, top 3 cast members, and director; applies lowercasing and **Porter stemming before `CountVectorizer`**.
-- **Low-Memory Similarity Engine:** Uses a sparse `CountVectorizer` matrix and computes cosine similarity on the fly (avoids storing the ~185 MB dense matrix).
-- **Live TMDB Posters & Metadata:** Fetches posters via the TMDB v3 API (stored safely in Streamlit Secrets) with graceful fallback cards, ratings, years, genres, and plot summaries even without an API key.
-- **Match Percentage Badges:** Shows cosine similarity score as a clean percentage match on every recommendation card.
+- **Instant Recommendations:** Search across **4,800 unique movies** and choose between **3 and 10** similar films.
+- **Self-Contained Pipeline:** Downloads the TMDB 5000 dataset (via `kagglehub`, with a public GitHub raw CSV fallback) and preprocesses it on first launch, so no large `.pkl` files are needed.
+- **NLP Preprocessing:** Combines overview, genres, keywords, top 3 cast members, and director, then applies lowercasing and **Porter stemming** before `CountVectorizer`.
+- **Low-Memory Similarity Engine:** Uses a sparse matrix and computes cosine similarity on the fly, avoiding a ~185 MB dense matrix.
+- **TMDB Posters and Metadata:** Fetches posters through the TMDB v3 API, with fallback cards when no API key is set.
+- **Similarity Score Badges:** Shows each recommendation's cosine similarity as a "% match".
+
+---
+
+## ⚙️ How It Works
+1. Merge the movie and credits data.
+2. Build a `tags` field from overview, genres, keywords, cast, and director.
+3. Lowercase and stem the tags, then vectorize them with `CountVectorizer`.
+4. Compute cosine similarity between the selected movie and all others.
+5. Display the closest matches with posters and details.
 
 ---
 
 ## 🛠️ Tech Stack
 - **Frontend:** Streamlit
 - **Data Processing:** Pandas, NumPy
-- **NLP & ML:** NLTK (`PorterStemmer`), scikit-learn (`CountVectorizer`, `cosine_similarity`)
-- **Dataset & APIs:** TMDB 5000 Movie Dataset (`kagglehub`), TMDB v3 API (`requests`)
+- **NLP and ML:** NLTK (`PorterStemmer`), scikit-learn (`CountVectorizer`, `cosine_similarity`)
+- **Dataset and APIs:** TMDB 5000 Movie Dataset (`kagglehub`), TMDB v3 API (`requests`)
 - **Deployment:** Streamlit Community Cloud
 
 ---
@@ -32,9 +54,13 @@ A content-based movie recommendation web app built with **Python**, **scikit-lea
 ```text
 Recommender-System/
 └── Movie-Recommender-System/
-    ├── Apps.py                                                                # Self-contained Streamlit app
-    ├── requirements.txt                                                       # Python dependencies
+    ├── Apps.py
+    ├── requirements.txt
     ├── Movie_Recommender_System_Project___Content_Based_Recommender_System_with_Deployment.ipynb
+    ├── screenshots/
+    │   ├── home.png
+    │   ├── selected-movie.png
+    │   └── recommendations.png
     └── README.md
 ```
 
@@ -50,7 +76,7 @@ Recommender-System/
    ```bash
    pip install -r requirements.txt
    ```
-3. *(Optional)* Add your TMDB v3 API key in `.streamlit/secrets.toml` to enable live posters:
+3. *(Optional)* Add your TMDB v3 API key in `.streamlit/secrets.toml` to enable live posters (keep this file in `.gitignore`):
    ```toml
    TMDB_API_KEY = "your_tmdb_v3_api_key_here"
    ```
@@ -58,10 +84,6 @@ Recommender-System/
    ```bash
    streamlit run Apps.py
    ```
-
----
-
-```
 
 ---
 
